@@ -1,51 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" role="img" aria-labelledby="title description">
   <title id="title">A game controller whose glowing centre button fades out</title>
   <desc id="description">The centre button of a controller glows white, then XboxLed switches the light off.</desc>
 
   <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4b5059"/>
+      <stop offset="55%" stop-color="#3a3e46"/>
+      <stop offset="100%" stop-color="#2a2d33"/>
+    </linearGradient>
+    <linearGradient id="bumper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5a606a"/>
+      <stop offset="100%" stop-color="#383c44"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#565c66"/>
+      <stop offset="100%" stop-color="#363a41"/>
+    </linearGradient>
     <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="45%" stop-color="#dfe9ff" stop-opacity="0.45"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#dfe9ff" stop-opacity="0.45"/>
       <stop offset="100%" stop-color="#dfe9ff" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3a414b"/>
-      <stop offset="100%" stop-color="#23272e"/>
-    </linearGradient>
   </defs>
 
-  <!-- Controller body -->
-  <path d="M170 60 C225 40 415 40 470 60 C525 72 565 150 585 235 C596 285 540 300 510 258 C490 228 470 208 440 208 L200 208 C170 208 150 228 130 258 C100 300 44 285 55 235 C75 150 115 72 170 60 Z"
-        fill="url(#body)" stroke="#6b7480" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Bumpers and the bridge between them, behind the body -->
+  <path d="M118 112 C128 66 176 44 246 50 L262 96 Z" fill="url(#bumper)" stroke="#1d2024" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M522 112 C512 66 464 44 394 50 L378 96 Z" fill="url(#bumper)" stroke="#1d2024" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="240" y="58" width="160" height="40" fill="#474c55" stroke="#1d2024" stroke-width="2"/>
 
-  <!-- Left stick, right stick -->
-  <circle cx="190" cy="118" r="30" fill="#1b1f24" stroke="#6b7480" stroke-width="2"/>
-  <circle cx="190" cy="118" r="18" fill="#2c323a"/>
-  <circle cx="395" cy="170" r="30" fill="#1b1f24" stroke="#6b7480" stroke-width="2"/>
-  <circle cx="395" cy="170" r="18" fill="#2c323a"/>
+  <!-- Body with two grips -->
+  <path d="M165 84 C215 68 425 68 475 84 C530 96 560 150 585 250 C603 325 600 385 560 400 C520 412 485 370 455 330 C440 310 420 300 395 300 L245 300 C220 300 200 310 185 330 C155 370 120 412 80 400 C40 385 37 325 55 250 C80 150 110 96 165 84 Z"
+        fill="url(#body)" stroke="#1d2024" stroke-width="3" stroke-linejoin="round"/>
 
-  <!-- Directional pad -->
-  <path d="M235 150 h20 v-20 h20 v20 h20 v20 h-20 v20 h-20 v-20 h-20 Z" transform="translate(-20 0)" fill="#1b1f24" stroke="#6b7480" stroke-width="2" stroke-linejoin="round"/>
-
-  <!-- Face buttons -->
-  <g fill="#1b1f24" stroke="#6b7480" stroke-width="2">
-    <circle cx="455" cy="92" r="13"/>
-    <circle cx="485" cy="120" r="13"/>
-    <circle cx="425" cy="120" r="13"/>
-    <circle cx="455" cy="148" r="13"/>
+  <!-- Left stick (top left) and right stick (bottom right) -->
+  <g>
+    <circle cx="178" cy="170" r="46" fill="#202328"/>
+    <circle cx="178" cy="170" r="33" fill="url(#cap)" stroke="#1d2024" stroke-width="2"/>
+    <circle cx="398" cy="250" r="46" fill="#202328"/>
+    <circle cx="398" cy="250" r="33" fill="url(#cap)" stroke="#1d2024" stroke-width="2"/>
   </g>
 
-  <!-- Two small menu buttons -->
-  <g fill="#1b1f24" stroke="#6b7480" stroke-width="2">
-    <circle cx="283" cy="122" r="8"/>
-    <circle cx="357" cy="122" r="8"/>
+  <!-- Directional pad (bottom left) -->
+  <g transform="translate(248 250)">
+    <path d="M-17 -48 h34 a6 6 0 0 1 6 6 v19 h19 a6 6 0 0 1 6 6 v34 a6 6 0 0 1 -6 6 h-19 v19 a6 6 0 0 1 -6 6 h-34 a6 6 0 0 1 -6 -6 v-19 h-19 a6 6 0 0 1 -6 -6 v-34 a6 6 0 0 1 6 -6 h19 v-19 a6 6 0 0 1 6 -6 Z"
+          fill="#202328"/>
+    <path d="M-13 -42 h26 a4 4 0 0 1 4 4 v21 h21 a4 4 0 0 1 4 4 v26 a4 4 0 0 1 -4 4 h-21 v21 a4 4 0 0 1 -4 4 h-26 a4 4 0 0 1 -4 -4 v-21 h-21 a4 4 0 0 1 -4 -4 v-26 a4 4 0 0 1 4 -4 h21 v-21 a4 4 0 0 1 4 -4 Z"
+          fill="url(#cap)" stroke="#1d2024" stroke-width="2"/>
   </g>
 
-  <!-- Glowing centre button: lit for 2 s, fades out, stays off, fades back in -->
-  <circle cx="320" cy="88" r="52" fill="url(#glow)">
+  <!-- Four face buttons (top right) -->
+  <g fill="url(#cap)" stroke="#1d2024" stroke-width="2">
+    <circle cx="470" cy="128" r="21"/>
+    <circle cx="512" cy="170" r="21"/>
+    <circle cx="428" cy="170" r="21"/>
+    <circle cx="470" cy="212" r="21"/>
+  </g>
+
+  <!-- Centre button: lit for 2 s, fades out, stays off, fades back in -->
+  <circle cx="320" cy="138" r="70" fill="url(#glow)">
     <animate attributeName="opacity" dur="8s" repeatCount="indefinite" keyTimes="0;0.25;0.42;0.9;1" values="1;1;0;0;1"/>
   </circle>
-  <circle cx="320" cy="88" r="22" fill="#f4f8ff" stroke="#6b7480" stroke-width="2">
-    <animate attributeName="fill" dur="8s" repeatCount="indefinite" keyTimes="0;0.25;0.42;0.9;1" values="#f4f8ff;#f4f8ff;#2c323a;#2c323a;#f4f8ff"/>
+  <circle cx="320" cy="138" r="38" fill="#17191d" stroke="#e8f0ff" stroke-width="2.5">
+    <animate attributeName="stroke" dur="8s" repeatCount="indefinite" keyTimes="0;0.25;0.42;0.9;1" values="#e8f0ff;#e8f0ff;#1d2024;#1d2024;#e8f0ff"/>
   </circle>
+  <path d="M302 120 L338 156 M338 120 L302 156" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="butt">
+    <animate attributeName="stroke" dur="8s" repeatCount="indefinite" keyTimes="0;0.25;0.42;0.9;1" values="#ffffff;#ffffff;#34383f;#34383f;#ffffff"/>
+  </path>
 </svg>
