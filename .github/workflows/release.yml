@@ -1,0 +1,85 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+
+concurrency:
+  group: xboxled-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: windows-2025-vs2026
+    permissions:
+      contents: write
+    steps:
+    - name: Checkout release tag
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: 0 # the version number comes from the tag
+
+    - name: Validate tag
+      id: version
+      shell: pwsh
+      env:
+        REF_NAME: ${{ github.ref_name }}
+      run: |
+        if ($env:REF_NAME -notmatch '^v(\d+\.\d+\.\d+)$') {
+          throw "Release tags must look like v1.2.3, got '$env:REF_NAME'."
+        }
+        "semver=$($Matches[1])" >> $env:GITHUB_OUTPUT
+
+    - name: Configure
+      run: cmake --preset windows-x64
+
+    - name: Build
+      run: cmake --build --preset release-x64
+
+    - name: Verify embedded version
+      shell: pwsh
+      env:
+        SEMVER: ${{ steps.version.outputs.semver }}
+      run: |
+        $embedded = (Get-Item build/x64/Release/xboxled.exe).VersionInfo.FileVersion
+        if ($embedded -ne $env:SEMVER) {
+          throw "xboxled.exe carries version '$embedded', expected '$env:SEMVER'."
+        }
+
+    - name: Build installer
+      shell: pwsh
+      env:
+        SEMVER: ${{ steps.version.outputs.semver }}
+      run: |
+        $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+        if (-not (Test-Path $compiler)) {
+          choco install innosetup --no-progress --yes
+          if ($LASTEXITCODE -ne 0) { throw 'Installing Inno Setup failed.' }
+        }
+        & $compiler "/DAppVersion=$env:SEMVER" Installer\XboxLed.iss
+        if ($LASTEXITCODE -ne 0) { throw 'Compiling the installer failed.' }
+
+    - name: Package release files
+      shell: pwsh
+      env:
+        SEMVER: ${{ steps.version.outputs.semver }}
+      run: |
+        New-Item -ItemType Directory release | Out-Null
+        Copy-Item "build/installer/XboxLed-$env:SEMVER-Setup.exe" release/
+        Compress-Archive -Path build/x64/Release/xboxled.exe, LICENSE, README.md `
+                         -DestinationPath "release/XboxLed-$env:SEMVER-x64.zip"
+
+        $checksums = Get-ChildItem release -File | Sort-Object Name | ForEach-Object {
+          "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)"
+        }
+        [IO.File]::WriteAllText("$PWD/release/SHA256SUMS.txt", ($checksums -join "`n") + "`n")
+
+    - name: Create GitHub Release
+      uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+      with:
+        name: v${{ steps.version.outputs.semver }}
+        generate_release_notes: true
+        files: release/*
+        fail_on_unmatched_files: true
