@@ -71,11 +71,6 @@ jobs:
         Compress-Archive -Path build/x64/Release/xboxled.exe, LICENSE, README.md `
                          -DestinationPath "release/XboxLed-$env:SEMVER-x64.zip"
 
-        $checksums = Get-ChildItem release -File | Sort-Object Name | ForEach-Object {
-          "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)"
-        }
-        [IO.File]::WriteAllText("$PWD/release/SHA256SUMS.txt", ($checksums -join "`n") + "`n")
-
     - name: Create GitHub Release
       uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
       with:

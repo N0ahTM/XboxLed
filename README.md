@@ -18,7 +18,7 @@ XboxLed switches the glowing Xbox button of your controller off, or dims it, as 
 
 Requires Windows 10 or 11 (x64) and an Xbox One or Xbox Series controller connected by USB cable or Xbox Wireless Adapter.
 
-The setup is not code-signed, so Windows SmartScreen may warn on the first start. A portable `XboxLed-<version>-x64.zip` is available as well; check either download against `SHA256SUMS.txt`.
+The setup is not code-signed, so Windows SmartScreen may warn on the first start. A portable `XboxLed-<version>-x64.zip` is available as well. The release page shows the SHA-256 checksum of each file.
 
 ## Options
 
