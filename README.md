@@ -1,7 +1,6 @@
 # XboxLed
 
 [![Build](https://github.com/N0ahTM/XboxLed/actions/workflows/build.yml/badge.svg)](https://github.com/N0ahTM/XboxLed/actions/workflows/build.yml)
-[![CodeQL](https://github.com/N0ahTM/XboxLed/actions/workflows/codeql.yml/badge.svg)](https://github.com/N0ahTM/XboxLed/actions/workflows/codeql.yml)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/N0ahTM/XboxLed)](https://github.com/N0ahTM/XboxLed/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/N0ahTM/XboxLed/total?label=downloads)](https://github.com/N0ahTM/XboxLed/releases)
 [![License](https://img.shields.io/github/license/N0ahTM/XboxLed)](LICENSE)
