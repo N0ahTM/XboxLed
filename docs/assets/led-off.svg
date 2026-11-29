@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-labelledby="title description">
+  <title id="title">A game controller whose glowing centre button fades out</title>
+  <desc id="description">The centre button of a controller glows white, then XboxLed switches the light off.</desc>
+
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#dfe9ff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#dfe9ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a414b"/>
+      <stop offset="100%" stop-color="#23272e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Controller body -->
+  <path d="M170 60 C225 40 415 40 470 60 C525 72 565 150 585 235 C596 285 540 300 510 258 C490 228 470 208 440 208 L200 208 C170 208 150 228 130 258 C100 300 44 285 55 235 C75 150 115 72 170 60 Z"
+        fill="url(#body)" stroke="#6b7480" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Left stick, right stick -->
+  <circle cx="190" cy="118" r="30" fill="#1b1f24" stroke="#6b7480" stroke-width="2"/>
+  <circle cx="190" cy="118" r="18" fill="#2c323a"/>
+  <circle cx="395" cy="170" r="30" fill="#1b1f24" stroke="#6b7480" stroke-width="2"/>
+  <circle cx="395" cy="170" r="18" fill="#2c323a"/>
+
+  <!-- Directional pad -->
+  <path d="M235 150 h20 v-20 h20 v20 h20 v20 h-20 v20 h-20 v-20 h-20 Z" transform="translate(-20 0)" fill="#1b1f24" stroke="#6b7480" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Face buttons -->
+  <g fill="#1b1f24" stroke="#6b7480" stroke-width="2">
+    <circle cx="455" cy="92" r="13"/>
+    <circle cx="485" cy="120" r="13"/>
+    <circle cx="425" cy="120" r="13"/>
+    <circle cx="455" cy="148" r="13"/>
+  </g>
+
+  <!-- Two small menu buttons -->
+  <g fill="#1b1f24" stroke="#6b7480" stroke-width="2">
+    <circle cx="283" cy="122" r="8"/>
+    <circle cx="357" cy="122" r="8"/>
+  </g>
+
+  <!-- Glowing centre button: lit for 2 s, fades out, stays off, fades back in -->
+  <circle cx="320" cy="88" r="52" fill="url(#glow)">
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" keyTimes="0;0.25;0.42;0.9;1" values="1;1;0;0;1"/>
+  </circle>
+  <circle cx="320" cy="88" r="22" fill="#f4f8ff" stroke="#6b7480" stroke-width="2">
+    <animate attributeName="fill" dur="8s" repeatCount="indefinite" keyTimes="0;0.25;0.42;0.9;1" values="#f4f8ff;#f4f8ff;#2c323a;#2c323a;#f4f8ff"/>
+  </circle>
+</svg>
