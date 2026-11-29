@@ -93,5 +93,3 @@ The packet layout comes from the open-source Linux drivers [xone](https://github
 ## License
 
 [MIT](LICENSE).
-
-XboxLed is not affiliated with or endorsed by Microsoft. Xbox is a trademark of the Microsoft group of companies.
